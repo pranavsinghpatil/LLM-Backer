@@ -169,58 +169,26 @@ CREATE TABLE summaries (
 
 ## 🚀 Quick Start
 
-### **Prerequisites**
-- Python 3.9+
-- Supabase account (or PostgreSQL database)
-- Groq API key ([Get one here](https://console.groq.com))
+For a detailed walkthrough including Windows-specific tips and database setup, see the **[Local Setup Guide](README_LOCAL_SETUP.md)**.
 
-### **Installation**
+### **Quick Commands**
 
-1. **Clone the repository**
 ```bash
-git clone https://github.com/pranavsinghpatil/LLM-Backer.git
-cd LLM-Backer
-```
+# 1. Setup Environment
+python -m venv venv
+source venv/bin/activate  # Windows: .\venv\Scripts\Activate.ps1
 
-2. **Install dependencies**
-```bash
+# 2. Install
 pip install -r requirements.txt
+
+# 3. Configure
+# Create .env and add GROQ_API_KEY, SUPABASE_URL, SUPABASE_KEY
+
+# 4. Run
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-3. **Set up environment variables**
-
-Create a `.env` file in the root directory:
-
-```env
-# Groq API Configuration
-GROQ_API_KEY=your_groq_api_key_here
-
-# Supabase Configuration
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your_supabase_anon_key_here
-```
-
-4. **Initialize the database**
-
-Run the provided SQL schema in your Supabase SQL editor:
-
-```bash
-# Copy the contents of setup_db.sql and run in Supabase Dashboard
-```
-
-Or use the Supabase CLI:
-```bash
-supabase db push
-```
-
-5. **Run the server**
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-6. **Open the frontend**
-
-Navigate to: **http://localhost:8000**
+5. **Open the frontend**: Navigate to: **http://localhost:8000**
 
 ---
 
